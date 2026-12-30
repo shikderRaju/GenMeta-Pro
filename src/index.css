@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --surface: 0 0% 100%;
+    --foreground: 222 25% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 25% 12%;
+    --primary: 214 84% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 25% 16%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 42%;
+    --accent: 214 84% 55%;
+    --accent-foreground: 0 0% 100%;
+    --border: 220 14% 84%;
+    --input: 220 14% 86%;
+    --ring: 214 84% 55%;
+  }
+
+  .dark {
+    --background: 220 18% 7%;      /* #0F1115 */
+    --surface: 222 18% 11%;        /* #161920 */
+    --foreground: 216 20% 95%;
+    --card: 222 19% 14%;           /* #1C2029 */
+    --card-foreground: 216 20% 95%;
+    --primary: 214 84% 56%;        /* #2F80ED / #3B82F6 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 16% 18%;
+    --secondary-foreground: 216 20% 92%;
+    --muted: 222 16% 16%;
+    --muted-foreground: 218 11% 62%;
+    --accent: 214 84% 56%;
+    --accent-foreground: 0 0% 100%;
+    --border: 221 16% 20%;         /* #2A2F3A */
+    --input: 221 16% 20%;
+    --ring: 214 84% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.55);
+}
+
+/* Smooth glass/focus transitions */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: fadeIn 140ms ease-out;
+}
